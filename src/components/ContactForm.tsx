@@ -97,7 +97,8 @@ export function ContactForm() {
       </fieldset>
       {siteKey && (
         <>
-          <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="lazyOnload" onReady={renderTurnstile} />
+          {/* Não usar lazyOnload: espera o navegador ficar ocioso, o que pode demorar com as animações da página */}
+          <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={renderTurnstile} />
           <div ref={widget} />
         </>
       )}
