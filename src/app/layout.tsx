@@ -7,7 +7,7 @@ const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://douglasdeoliveira.dev"),
+  metadataBase: new URL("https://douglasoliveira.dev.br"),
   title: "Douglas de Oliveira · IA dentro do seu produto",
   description:
     "Engenheiro de software há 15 anos. Construo chat, voz, agentes e automações com IA para startups e empresas, do protótipo ao produto no ar.",

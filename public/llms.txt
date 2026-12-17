@@ -1,0 +1,37 @@
+# Douglas de Oliveira
+
+> Engenheiro de software brasileiro com 15 anos de experiência. Coloca IA dentro de produtos: chat, voz, agentes e automações para startups e empresas, do protótipo ao produto em produção.
+
+Douglas trabalha sozinho, direto com o cliente. Além dos projetos próprios e para clientes, atualmente é engenheiro de software no Mercado Livre.
+
+## Serviços
+
+- IA dentro do seu produto: assistentes, voz e busca nos dados da empresa (RAG), integrados ao backend que já existe.
+- Agente de IA no WhatsApp: atendimento, qualificação e vendas na conversa, 24 horas, com histórico de cada mensagem.
+- MVP com IA do zero: web, mobile, pagamentos e painel administrativo, da ideia ao produto pronto para os primeiros clientes. O cliente recebe o código.
+
+## Projetos
+
+- [Spindow](https://spindow.com.br): inglês para pessoas com dislexia, com tutor de conversa por IA e prática de pronúncia por voz.
+- [Pomelo](https://pomelofiles.app): app para iOS e macOS que converte e comprime arquivos pelo menu Compartilhar, tudo no aparelho.
+- [Zammer Sorvetes](https://zammer.com.br): site da marca e sistema de pedidos entre a fábrica e as lojas.
+- [K-hui](https://khui.com.br): site e gestão de academia com sistema de créditos.
+- Luvi: agente de IA no WhatsApp que analisava o Instagram do cliente e vendia na conversa.
+- 09 Iluminação: sistema de orçamentos, pedidos e estoque de uma empresa de iluminação.
+
+## Como trabalha
+
+1. Conversa: entende o produto e o problema e propõe onde a IA faz diferença.
+2. Construção: entregas curtas e testáveis, com custo e qualidade das respostas medidos.
+3. No ar: sistema em produção, documentado, com o time do cliente pronto para seguir.
+
+## Tecnologias
+
+Next.js, React, Node.js, PostgreSQL, OpenAI, Claude, Whisper, WhatsApp, Swift.
+
+## Contato
+
+- [Site e formulário](https://douglasoliveira.dev.br/#contato)
+- [E-mail](mailto:contato@douglasoliveira.dev.br): contato@douglasoliveira.dev.br
+- [LinkedIn](https://www.linkedin.com/in/douglasoliveiraa/)
+- [GitHub](https://github.com/douglasdeoliveira)

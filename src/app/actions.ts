@@ -41,15 +41,15 @@ export async function sendContact(_prev: ContactState, form: FormData): Promise<
       console.info("[contato] RESEND_API_KEY ausente; mensagem não enviada:", { name, email, budget });
       return { status: "sent" };
     }
-    return { status: "error", fields, message: "O envio está indisponível agora. Escreva para contato@douglasdeoliveira.dev." };
+    return { status: "error", fields, message: "O envio está indisponível agora. Escreva para contato@douglasoliveira.dev.br." };
   }
 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: process.env.CONTACT_FROM ?? "Site <site@douglasdeoliveira.dev>",
-      to: [process.env.CONTACT_TO ?? "contato@douglasdeoliveira.dev"],
+      from: process.env.CONTACT_FROM ?? "Site <site@douglasoliveira.dev.br>",
+      to: [process.env.CONTACT_TO ?? "contato@douglasoliveira.dev.br"],
       reply_to: email,
       subject: `Novo contato: ${name}`,
       text: `Nome: ${name}\nE-mail: ${email}\nInvestimento: ${budget}\n\n${message}`,
@@ -58,7 +58,7 @@ export async function sendContact(_prev: ContactState, form: FormData): Promise<
 
   if (!res.ok) {
     console.error("[contato] Resend respondeu", res.status, await res.text());
-    return { status: "error", fields, message: "Não consegui enviar agora. Tente de novo ou escreva para contato@douglasdeoliveira.dev." };
+    return { status: "error", fields, message: "Não consegui enviar agora. Tente de novo ou escreva para contato@douglasoliveira.dev.br." };
   }
   return { status: "sent" };
 }

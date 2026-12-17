@@ -4,7 +4,7 @@ import spindowHero from "../../public/img/spindow-hero.jpg";
 import pomeloHero from "../../public/img/pomelo-hero.jpg";
 import zammerPicole from "../../public/img/zammer-picole.jpg";
 import khuiHero from "../../public/img/khui-hero.jpg";
-import portrait from "../../public/img/douglas.jpg";
+import portrait from "../../public/img/douglas.webp";
 
 const LINKEDIN = "https://www.linkedin.com/in/douglasoliveiraa/";
 const GITHUB = "https://github.com/douglasdeoliveira";
@@ -287,7 +287,7 @@ export default function Home() {
           <div className="contact-text">
             <h2 id="ct-h" className="h2">Tem uma ideia? Vamos tirar do papel</h2>
             <p className="lead">Me conta o que você quer construir. Eu leio pessoalmente e respondo com os próximos passos e um horário para a gente conversar.</p>
-            <a className="link" href="mailto:contato@douglasdeoliveira.dev" style={{ fontWeight: 500, color: "var(--t1)" }}>contato@douglasdeoliveira.dev</a>
+            <a className="link" href="mailto:contato@douglasoliveira.dev.br" style={{ fontWeight: 500, color: "var(--t1)" }}>contato@douglasoliveira.dev.br</a>
           </div>
           <ContactForm />
         </div>
