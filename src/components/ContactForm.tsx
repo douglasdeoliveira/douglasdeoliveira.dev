@@ -1,14 +1,23 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import Script from "next/script";
 import { sendContact, type ContactState } from "@/app/actions";
 
 const budgets = ["Até R$ 15 mil", "R$ 15–50 mil", "Acima de R$ 50 mil", "Ainda não sei"];
 const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
+declare global {
+  interface Window { turnstile?: { reset: () => void } }
+}
+
 export function ContactForm() {
   const [state, action, pending] = useActionState<ContactState, FormData>(sendContact, { status: "idle" });
+
+  // O código do Turnstile vale para um envio só: depois de um erro, gera outro.
+  useEffect(() => {
+    if (state.status === "error") window.turnstile?.reset();
+  }, [state]);
 
   const f = state.fields;
 
@@ -51,7 +60,7 @@ export function ContactForm() {
       {siteKey && (
         <>
           <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="lazyOnload" />
-          <div className="cf-turnstile" data-sitekey={siteKey} data-theme="dark" data-language="pt-br" />
+          <div className="cf-turnstile" data-sitekey={siteKey} data-theme="dark" data-language="pt-br" data-size="compact" data-appearance="interaction-only" />
         </>
       )}
       {state.status === "error" && <p className="form-error" role="alert">{state.message}</p>}
