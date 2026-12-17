@@ -1,13 +1,12 @@
 import Image from "next/image";
 import { ContactForm } from "@/components/ContactForm";
+import { GITHUB, LINKEDIN, SiteFooter } from "@/components/SiteFooter";
 import spindowHero from "../../public/img/spindow-hero.jpg";
 import pomeloHero from "../../public/img/pomelo-hero.jpg";
 import zammerPicole from "../../public/img/zammer-picole.jpg";
 import khuiHero from "../../public/img/khui-hero.jpg";
 import portrait from "../../public/img/douglas.webp";
-
-const LINKEDIN = "https://www.linkedin.com/in/douglasoliveiraa/";
-const GITHUB = "https://github.com/douglasdeoliveira";
+import mercadoLivre from "../../public/img/mercado-livre.png";
 
 const tools = ["Next.js", "React", "Node.js", "PostgreSQL", "OpenAI", "Claude", "Whisper", "WhatsApp", "Swift"];
 const capabilities = ["Chat", "Voz", "Agentes", "RAG", "Automação", "WhatsApp", "Web", "Mobile"];
@@ -266,8 +265,7 @@ export default function Home() {
               <h2 id="sobre-h" className="h2">Oi, eu sou o Douglas</h2>
               <p className="role">
                 Engenheiro de software, atualmente no
-                {/* ponytail: marca provisória; trocar pelo SVG oficial do Mercado Livre */}
-                <span className="ml" role="img" aria-label="Mercado Livre">mercado livre</span>
+                <Image className="ml" src={mercadoLivre} alt="Mercado Livre" unoptimized />
               </p>
             </div>
             <p className="lead" style={{ color: "var(--t1)" }}>
@@ -293,18 +291,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="footer">
-        <div className="wrap">
-          <p className="wordmark" aria-hidden="true">Douglas <span>de Oliveira</span></p>
-          <div className="footer-meta">
-            <span>Engenharia de Software</span>
-            <nav aria-label="Rodapé">
-              <a className="link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a className="link" href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub</a>
-            </nav>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

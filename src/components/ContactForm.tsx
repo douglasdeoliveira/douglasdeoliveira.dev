@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useRef } from "react";
+import Link from "next/link";
 import Script from "next/script";
 import { sendContact, type ContactState } from "@/app/actions";
 
@@ -8,15 +9,35 @@ const budgets = ["Até R$ 15 mil", "R$ 15–50 mil", "Acima de R$ 50 mil", "Aind
 const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 declare global {
-  interface Window { turnstile?: { reset: () => void } }
+  interface Window {
+    turnstile?: {
+      render: (el: HTMLElement, options: Record<string, string | undefined>) => string;
+      reset: (id?: string) => void;
+    };
+  }
 }
 
 export function ContactForm() {
   const [state, action, pending] = useActionState<ContactState, FormData>(sendContact, { status: "idle" });
 
+  const widget = useRef<HTMLDivElement>(null);
+  const widgetId = useRef<string>(undefined);
+
+  // Chamado a cada montagem, para o widget voltar quando se navega de /privacidade para cá.
+  function renderTurnstile() {
+    if (!widget.current || widget.current.hasChildNodes()) return;
+    widgetId.current = window.turnstile?.render(widget.current, {
+      sitekey: siteKey,
+      theme: "dark",
+      language: "pt-br",
+      size: "compact",
+      appearance: "interaction-only",
+    });
+  }
+
   // O código do Turnstile vale para um envio só: depois de um erro, gera outro.
   useEffect(() => {
-    if (state.status === "error") window.turnstile?.reset();
+    if (state.status === "error") window.turnstile?.reset(widgetId.current);
   }, [state]);
 
   const f = state.fields;
@@ -59,8 +80,8 @@ export function ContactForm() {
       </fieldset>
       {siteKey && (
         <>
-          <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="lazyOnload" />
-          <div className="cf-turnstile" data-sitekey={siteKey} data-theme="dark" data-language="pt-br" data-size="compact" data-appearance="interaction-only" />
+          <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="lazyOnload" onReady={renderTurnstile} />
+          <div ref={widget} />
         </>
       )}
       {state.status === "error" && <p className="form-error" role="alert">{state.message}</p>}
@@ -68,6 +89,7 @@ export function ContactForm() {
         {pending ? "Enviando…" : "Enviar mensagem"}
         <svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
       </button>
+      <p className="form-note">Uso seus dados só para responder o seu contato. Veja a <Link href="/privacidade">política de privacidade</Link>.</p>
     </form>
   );
 }
