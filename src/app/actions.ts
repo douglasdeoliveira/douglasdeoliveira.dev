@@ -1,6 +1,8 @@
 "use server";
 
-export type ContactFields = { name: string; email: string; message: string; budget: string };
+import { formatPhone, isPhone } from "@/lib/phone";
+
+export type ContactFields = { name: string; email: string; whatsapp: string; message: string; budget: string };
 export type ContactState = { status: "idle" | "sent" | "error"; message?: string; fields?: ContactFields };
 
 const BUDGETS = ["Até R$ 15 mil", "R$ 15–50 mil", "Acima de R$ 50 mil", "Ainda não sei"];
@@ -22,14 +24,18 @@ async function verifyTurnstile(secret: string, token: string): Promise<boolean> 
 export async function sendContact(_prev: ContactState, form: FormData): Promise<ContactState> {
   const name = String(form.get("name") ?? "").trim().slice(0, 120);
   const email = String(form.get("email") ?? "").trim().slice(0, 200);
+  const whatsapp = formatPhone(String(form.get("whatsapp") ?? ""));
   const message = String(form.get("message") ?? "").trim().slice(0, 5000);
   const budgetRaw = String(form.get("budget") ?? "");
   const budget = BUDGETS.includes(budgetRaw) ? budgetRaw : "não informado";
   // Devolvido nos erros para o formulário não perder o que a pessoa escreveu.
-  const fields = { name, email, message, budget: budgetRaw };
+  const fields = { name, email, whatsapp, message, budget: budgetRaw };
 
   if (!name || !EMAIL_RE.test(email) || message.length < 10) {
     return { status: "error", fields, message: "Preencha nome, um e-mail válido e conte um pouco sobre o projeto." };
+  }
+  if (whatsapp && !isPhone(whatsapp)) {
+    return { status: "error", fields, message: "O WhatsApp parece incompleto. Informe DDD e número ou deixe em branco." };
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -57,7 +63,7 @@ export async function sendContact(_prev: ContactState, form: FormData): Promise<
         to: [process.env.CONTACT_TO ?? "contato@douglasoliveira.dev.br"],
         reply_to: email,
         subject: `Novo contato: ${name}`,
-        text: `Nome: ${name}\nE-mail: ${email}\nInvestimento: ${budget}\n\n${message}`,
+        text: `Nome: ${name}\nE-mail: ${email}\nWhatsApp: ${whatsapp || "não informado"}\nInvestimento: ${budget}\n\n${message}`,
       }),
     });
 

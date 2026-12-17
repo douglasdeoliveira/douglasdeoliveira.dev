@@ -26,7 +26,7 @@ export default function Privacy() {
 
       <main id="conteudo" className="wrap legal">
         <h1 className="h2">Política de privacidade</h1>
-        <p className="mono">Última atualização: 16 de dezembro de 2026</p>
+        <p className="mono">Última atualização: 17 de dezembro de 2026</p>
         <p className="lead">
           Uso os dados que você me envia para responder o seu contato. Não vendo, não mando newsletter e não uso para publicidade.
         </p>
@@ -38,7 +38,7 @@ export default function Privacy() {
 
         <h2 className="h3">O que eu recebo e para quê</h2>
         <ul>
-          <li><strong>Formulário de contato:</strong> nome, e-mail, a mensagem e, se você quiser informar, a faixa de investimento. Uso para entender o seu projeto e responder. A base legal são os procedimentos preliminares a um contrato, feitos a seu pedido (art. 7º, V).</li>
+          <li><strong>Formulário de contato:</strong> nome, e-mail, a mensagem e, se você quiser informar, o seu WhatsApp e a faixa de investimento. Uso para entender o seu projeto e responder por e-mail ou, se você deixou o número, pelo WhatsApp. A base legal são os procedimentos preliminares a um contrato, feitos a seu pedido (art. 7º, V).</li>
           <li><strong>E-mail direto:</strong> o seu endereço e o que você escrever, com a mesma finalidade e a mesma base legal.</li>
           <li><strong>Proteção contra spam:</strong> o Cloudflare Turnstile analisa sinais técnicos, como endereço IP e dados do navegador, para distinguir pessoas de robôs. A base legal é o legítimo interesse em proteger o site (art. 7º, IX).</li>
           <li><strong>Estatísticas de visita:</strong> o Vercel Web Analytics conta as visitas de forma anônima, sem cookies de terceiros. Uso para saber quais partes do site funcionam, com base no legítimo interesse (art. 7º, IX).</li>
@@ -52,12 +52,13 @@ export default function Privacy() {
           <li><External href="https://www.cloudflare.com/privacypolicy/">Cloudflare</External>: domínio, encaminhamento do e-mail e proteção contra spam (<External href="https://www.cloudflare.com/turnstile-privacy-policy/">política do Turnstile</External>).</li>
           <li><External href="https://resend.com/legal/privacy-policy">Resend</External>: envio da mensagem do formulário.</li>
           <li><External href="https://proton.me/legal/privacy">Proton</External>: caixa de e-mail onde leio e respondo.</li>
+          <li><External href="https://www.whatsapp.com/legal/privacy-policy">WhatsApp</External>: só se você informar o número e a conversa seguir por lá.</li>
         </ul>
         <p>Esses serviços podem guardar ou processar dados fora do Brasil. Fora isso, só compartilho os seus dados se a lei exigir.</p>
 
         <h2 className="h3">Por quanto tempo guardo</h2>
         <p>
-          Este site não tem banco de dados: a mensagem vira um e-mail. Guardo a conversa enquanto ela for útil para responder você ou para um projeto em andamento e, depois disso, só pelo tempo que a lei exigir. Você pode pedir a exclusão antes.
+          Este site não tem banco de dados: a mensagem vira um e-mail. Guardo a conversa, inclusive a do WhatsApp, enquanto ela for útil para responder você ou para um projeto em andamento e, depois disso, só pelo tempo que a lei exigir. Você pode pedir a exclusão antes.
         </p>
 
         <h2 className="h3">Seus direitos</h2>

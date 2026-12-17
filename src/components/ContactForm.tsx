@@ -1,9 +1,10 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, type ChangeEvent } from "react";
 import Link from "next/link";
 import Script from "next/script";
 import { sendContact, type ContactState } from "@/app/actions";
+import { formatPhone } from "@/lib/phone";
 
 const budgets = ["Até R$ 15 mil", "R$ 15–50 mil", "Acima de R$ 50 mil", "Ainda não sei"];
 const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
@@ -15,6 +16,19 @@ declare global {
       reset: (id?: string) => void;
     };
   }
+}
+
+function maskPhone({ target }: ChangeEvent<HTMLInputElement>) {
+  const digitsAfter = target.value.slice(target.selectionStart ?? undefined).replace(/\D/g, "").length;
+  target.value = formatPhone(target.value);
+  // Mantém o cursor no lugar quando se corrige um dígito no meio do número.
+  let caret = target.value.length;
+  for (let left = digitsAfter; left > 0 && caret > 0; caret--) {
+    if (/\d/.test(target.value[caret - 1])) left--;
+  }
+  // Pula hífen e parênteses, senão o Backspace ficaria preso neles.
+  while (caret > 0 && /\D/.test(target.value[caret - 1])) caret--;
+  target.setSelectionRange(caret, caret);
 }
 
 export function ContactForm() {
@@ -48,7 +62,7 @@ export function ContactForm() {
         <div className="sent">
           <svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>
           <strong className="h3">Recebi, obrigado</strong>
-          <span className="body">Vou ler com calma e te responder por e-mail com um horário para conversarmos.</span>
+          <span className="body">Vou ler com calma e te responder com um horário para conversarmos.</span>
         </div>
       </div>
     );
@@ -64,6 +78,9 @@ export function ContactForm() {
           <input name="email" type="email" autoComplete="email" required maxLength={200} defaultValue={f?.email} />
         </label>
       </div>
+      <label className="field">WhatsApp (opcional)
+        <input name="whatsapp" type="tel" inputMode="tel" autoComplete="tel-national" placeholder="(11) 91234-5678" pattern="\(\d{2}\) \d{4,5}-\d{4}" title="DDD e número, por exemplo (11) 91234-5678" onChange={maskPhone} defaultValue={f?.whatsapp} />
+      </label>
       <label className="field">O que você quer construir?
         <textarea name="message" rows={4} required minLength={10} maxLength={5000} defaultValue={f?.message} placeholder="Ex.: um assistente que responde dúvidas dos clientes dentro do nosso app" />
       </label>
